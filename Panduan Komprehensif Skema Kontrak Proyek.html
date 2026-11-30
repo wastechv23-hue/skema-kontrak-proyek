@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Komprehensif Skema Kontrak Proyek &amp; Infrastruktur | IPC - Indonesia Project Consortium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ipc: {
+              navy: '#0F172A',
+              slate: '#1E293B',
+              steel: '#0284C7',
+              steelDark: '#0369A1',
+              amber: '#D97706',
+              amberLight: '#FEF3C7',
+              bg: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #0F172A !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ipc-bg text-slate-800 font-sans antialiased selection:bg-ipc-steel selection:text-white">
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-50 bg-ipc-navy/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- IPC Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-ipc-steel to-ipc-navy border border-sky-400/30 flex items-center justify-center shadow-inner shrink-0">
+            <!-- Geometric Technical Vector Logo -->
+            <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" stroke="#38BDF8" stroke-width="2.2" fill="#0F172A"/>
+              <path d="M20 3V20M35 11.5L20 20M5 11.5L20 20" stroke="#0284C7" stroke-width="1.8"/>
+              <polygon points="20,11 28,15.5 28,24.5 20,29 12,24.5 12,15.5" fill="#D97706" fill-opacity="0.9"/>
+              <circle cx="20" cy="20" r="3" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-base sm:text-lg tracking-wide text-white group-hover:text-sky-300 transition-colors">IPC</span>
+            <span class="block text-[11px] sm:text-xs font-medium text-slate-300 tracking-wider uppercase">Indonesia Project Consortium</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#pengantar-epc" class="hover:text-white transition-colors py-2">Pengantar EPC</a>
+          <a href="#perbandingan-skema" class="hover:text-white transition-colors py-2">EPC vs EPCI vs BOT</a>
+          <a href="#struktur-pembayaran" class="hover:text-white transition-colors py-2">Struktur Pembayaran</a>
+          <a href="#simulasi-pemilihan" class="hover:text-amber-400 text-amber-300 transition-colors py-2 flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            Simulasi Pemilihan
+          </a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="window.print()" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span class="hidden sm:inline">Cetak / PDF</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="lg:hidden p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800 space-y-1">
+        <a href="#pengantar-epc" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">1. Pengantar EPC &amp; 3 Pilar Utama</a>
+        <a href="#perbandingan-skema" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">2. Perbandingan EPC vs EPCI vs BOT</a>
+        <a href="#struktur-pembayaran" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">3. Jenis Pembayaran Kontrak</a>
+        <a href="#simulasi-pemilihan" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-amber-400 hover:bg-slate-800">4. Alat Bantu Pemilihan Kontrak</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-ipc-navy text-white border-b border-slate-800">
+    <!-- Subtle Engineering Grid Background -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#38BDF8 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-ipc-steel/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-ipc-amber/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="max-w-4xl">
+        <!-- Official Knowledge Series Badge -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-sky-500/30 text-sky-300 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          IPC - Indonesia Project Consortium Knowledge Series
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-5">
+          Panduan Komprehensif Skema Kontrak Proyek &amp; Infrastruktur
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-lg sm:text-xl font-medium text-sky-300 leading-relaxed mb-6">
+          Kerangka Referensi EPC, EPCI, BOT, dan Struktur Pembayaran Konstruksi Strategis oleh IPC - Indonesia Project Consortium
+        </p>
+
+        <!-- Executive Summary -->
+        <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-5 sm:p-6 backdrop-blur-sm mb-8">
+          <h2 class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Ringkasan Eksekutif</h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Pemilihan model kontrak dan struktur pembayaran merupakan keputusan fundamental yang menentukan alokasi risiko, kepastian anggaran, jadwal penyelesaian, serta keberhasilan operasional proyek infrastruktur, energi, minyak dan gas, maupun industri manufaktur skala besar. Dokumen referensi ini disusun oleh <strong class="text-white">IPC - Indonesia Project Consortium</strong> untuk membantu pemilik proyek (<em>Owner</em>), investor, dan tim manajemen proyek merumuskan strategi pengadaan yang presisi.
+          </p>
+        </div>
+
+        <!-- Quick Jump CTA -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 no-print">
+          <a href="#pengantar-epc" class="px-5 py-3 rounded-xl bg-ipc-steel hover:bg-ipc-steelDark text-white font-semibold text-sm shadow-lg shadow-sky-950/50 transition-all">
+            Mulai Pelajari Kerangka EPC
+          </a>
+          <a href="#simulasi-pemilihan" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-semibold text-sm transition-all">
+            Gunakan Alat Bantu Pemilihan
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
+
+    <!-- =====================================================================
+         BAGIAN 1: MEMAHAMI EPC (ENGINEERING, PROCUREMENT, AND CONSTRUCTION)
+    ====================================================================== -->
+    <section id="pengantar-epc" class="scroll-mt-24 space-y-10">
+      <div class="border-l-4 border-ipc-steel pl-4 sm:pl-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-ipc-steel">Bagian 01 &bull; Fondasi Kontrak Terintegrasi</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ipc-navy mt-1">
+          Memahami EPC (Engineering, Procurement, and Construction)
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+          <strong>EPC</strong> adalah singkatan dari <em>Engineering, Procurement, and Construction</em> (Rekayasa, Pengadaan, dan Konstruksi). Dalam dunia proyek infrastruktur, energi, minyak dan gas, serta industri manufaktur, EPC merupakan model kontrak di mana satu kontraktor utama bertanggung jawab penuh mulai dari perancangan teknis, pembelian material dan peralatan, hingga pembangunan fisik dan penyerahan fasilitas siap operasi (<em>turnkey</em>).
+        </p>
+      </div>
+
+      <!-- 3 Pilar Utama EPC -->
+      <div>
+        <h3 class="font-display text-lg sm:text-xl font-bold text-ipc-navy mb-4 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-sm bg-ipc-amber"></span>
+          Tiga Pilar Utama Siklus Proyek EPC
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pilar 1: Engineering -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-sky-300 transition-all print-break-inside-avoid">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-ipc-steel">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">PILAR 01</span>
+            </div>
+            <h4 class="font-display text-lg font-bold text-ipc-navy">Engineering</h4>
+            <p class="text-xs font-semibold text-ipc-steel uppercase tracking-wider mb-3">Rekayasa / Perancangan</p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Menyusun desain teknis terperinci (FEED &amp; DED), perhitungan rekayasa lintas disiplin, gambar kerja (<em>blueprint</em>), spesifikasi teknis material, serta analisis kelayakan dan keselamatan proses proyek.
+            </p>
+          </div>
+
+          <!-- Pilar 2: Procurement -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-amber-300 transition-all print-break-inside-avoid">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-ipc-amber">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">PILAR 02</span>
+            </div>
+            <h4 class="font-display text-lg font-bold text-ipc-navy">Procurement</h4>
+            <p class="text-xs font-semibold text-ipc-amber uppercase tracking-wider mb-3">Pengadaan &amp; Logistik</p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Mencari, menyeleksi vendor dan pabrikan, menegosiasikan kontrak pembelian, melakukan inspeksi pabrik (<em>expediting</em>), serta mengatur pengiriman seluruh material curah, mesin utama, dan peralatan sesuai spesifikasi desain.
+            </p>
+          </div>
+
+          <!-- Pilar 3: Construction -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all print-break-inside-avoid">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">PILAR 03</span>
+            </div>
+            <h4 class="font-display text-lg font-bold text-ipc-navy">Construction</h4>
+            <p class="text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-3">Konstruksi &amp; Commissioning</p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Melaksanakan pekerjaan sipil, struktur, mekanikal, elektrikal, dan instrumentasi di lapangan, perakitan, pengujian sistem (<em>pre-commissioning &amp; commissioning</em>), hingga serah terima fasilitas siap operasi kepada pemilik proyek.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Keunggulan & Risiko + Contoh Penerapan -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Tabel Keunggulan & Risiko Skema EPC -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break-inside-avoid">
+          <div class="px-6 py-4 bg-ipc-navy text-white flex items-center justify-between">
+            <h3 class="font-display font-bold text-base sm:text-lg">Matriks Keunggulan &amp; Risiko Skema EPC</h3>
+            <span class="text-xs text-sky-300 font-medium">Analisis IPC</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-slate-700">
+                  <th class="py-3.5 px-4 sm:px-5 font-bold w-1/4">Aspek</th>
+                  <th class="py-3.5 px-4 sm:px-5 font-bold text-emerald-800 w-3/8">Keunggulan Utama</th>
+                  <th class="py-3.5 px-4 sm:px-5 font-bold text-amber-800 w-3/8">Risiko / Tantangan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-4 px-4 sm:px-5 font-semibold text-ipc-navy align-top">Satu Pintu Tanggung Jawab</td>
+                  <td class="py-4 px-4 sm:px-5 text-slate-600 align-top">Pemilik proyek hanya berurusan dengan satu kontraktor utama untuk keseluruhan siklus proyek (<em>single point of responsibility</em>).</td>
+                  <td class="py-4 px-4 sm:px-5 text-slate-600 align-top">Nilai kontrak dan penalti keterlambatan maupun performa (<em>Liquidated Damages</em>) umumnya besar bagi kontraktor.</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-4 px-4 sm:px-5 font-semibold text-ipc-navy align-top">Kepastian Biaya &amp; Waktu</td>
+                  <td class="py-4 px-4 sm:px-5 text-slate-600 align-top">Sering menggunakan kontrak <em>lump-sum turnkey</em> (harga tetap), sehingga anggaran dan jadwal lebih terprediksi.</td>
+                  <td class="py-4 px-4 sm:px-5 text-slate-600 align-top">Margin kontraktor tertekan jika harga material global naik atau terjadi perubahan lingkup kerja (<em>variation order</em>).</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-4 px-4 sm:px-5 font-semibold text-ipc-navy align-top">Integrasi Desain &amp; Lapangan</td>
+                  <td class="py-4 px-4 sm:px-5 text-slate-600 align-top">Koordinasi antara tim desain, pengadaan vendor, dan pelaksana lapangan berjalan lebih selaras (<em>fast-track</em>).</td>
+                  <td class="py-4 px-4 sm:px-5 text-slate-600 align-top">Memerlukan manajemen rantai pasok (<em>supply chain</em>) dan pengendalian mutu (QA/QC) yang ketat sejak awal.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Contoh Penerapan Proyek EPC -->
+        <div class="lg:col-span-4 bg-gradient-to-br from-ipc-navy to-ipc-slate text-white rounded-2xl p-6 shadow-sm border border-slate-700 print-break-inside-avoid">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Sektor Penerapan EPC
+          </div>
+          <h3 class="font-display text-lg font-bold mb-4">Contoh Penerapan Proyek EPC</h3>
+          <ul class="space-y-4 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+              <div>
+                <strong class="text-white block">Pembangkit Listrik &amp; Energi</strong>
+                Pembangunan PLTU, PLTA, PLTS skala utilitas, gardu induk, dan jaringan transmisi tegangan tinggi.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+              <div>
+                <strong class="text-white block">Fasilitas Migas &amp; Petrokimia</strong>
+                Kilang minyak (<em>refinery</em>), terminal penyimpanan BBM/LPG, fasilitas pemrosesan gas, dan pabrik petrokimia.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+              <div>
+                <strong class="text-white block">Industri &amp; Infrastruktur Berat</strong>
+                Pabrik semen, smelter pengolahan mineral, instalasi pengolahan air bersih/limbah (IPA/IPAL), dan fasilitas pelabuhan.
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 2: PERBANDINGAN SKEMA KONTRAK: EPC vs EPCI vs BOT
+    ====================================================================== -->
+    <section id="perbandingan-skema" class="scroll-mt-24 space-y-10">
+      <div class="border-l-4 border-ipc-amber pl-4 sm:pl-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-ipc-amber">Bagian 02 &bull; Arsitektur Model Kontrak</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ipc-navy mt-1">
+          Perbandingan Skema Kontrak: EPC vs EPCI vs BOT
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+          Perbedaan mendasar antara ketiga model kontrak strategis ini terletak pada <strong>ruang lingkup pekerjaan kontraktor</strong>, <strong>sumber pendanaan proyek</strong>, serta <strong>status kepemilikan dan pengoperasian aset</strong> setelah konstruksi selesai.
+        </p>
+      </div>
+
+      <!-- Tabel Perbandingan Utama EPC vs EPCI vs BOT -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break-inside-avoid">
+        <div class="px-6 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-base sm:text-lg">Tabel Komparasi Komprehensif: EPC, EPCI, dan BOT</h3>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Geser tabel ke samping pada layar kecil</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm min-w-[760px]">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-ipc-navy">
+                <th class="py-3.5 px-5 font-bold w-1/5">Kriteria Evaluasi</th>
+                <th class="py-3.5 px-5 font-bold w-1/4 bg-sky-50/70 text-ipc-steelDark">EPC</th>
+                <th class="py-3.5 px-5 font-bold w-1/4 bg-indigo-50/60 text-indigo-900">EPCI</th>
+                <th class="py-3.5 px-5 font-bold w-1/4 bg-amber-50/70 text-amber-900">BOT</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Kepanjangan</td>
+                <td class="py-3.5 px-5 text-slate-700 font-medium"><em>Engineering, Procurement, Construction</em></td>
+                <td class="py-3.5 px-5 text-slate-700 font-medium"><em>Engineering, Procurement, Construction, Installation</em></td>
+                <td class="py-3.5 px-5 text-slate-700 font-medium"><em>Build, Operate, Transfer</em></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Fokus Utama</td>
+                <td class="py-3.5 px-5 text-slate-600">Desain, pengadaan, dan pembangunan fisik di darat (<em>onshore</em>).</td>
+                <td class="py-3.5 px-5 text-slate-600">Sama seperti EPC, ditambah instalasi khusus (umumnya proyek lepas pantai / <em>offshore</em>).</td>
+                <td class="py-3.5 px-5 text-slate-600">Membangun, membiayai, mengoperasikan komersial, lalu menyerahkan aset.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Pendanaan Proyek</td>
+                <td class="py-3.5 px-5 text-slate-600">Pemilik proyek (<em>Owner</em>).</td>
+                <td class="py-3.5 px-5 text-slate-600">Pemilik proyek (<em>Owner</em>).</td>
+                <td class="py-3.5 px-5 text-slate-600">Badan usaha / konsorsium swasta (<em>Investor / SPV</em>).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Operasi &amp; Pemeliharaan</td>
+                <td class="py-3.5 px-5 text-slate-600">Langsung oleh <em>Owner</em> setelah serah terima (<em>commissioning</em>).</td>
+                <td class="py-3.5 px-5 text-slate-600">Langsung oleh <em>Owner</em> setelah instalasi terpasang dan teruji.</td>
+                <td class="py-3.5 px-5 text-slate-600">Dikelola kontraktor/investor selama masa konsesi (misal 15–30 tahun).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Pengembalian Investasi</td>
+                <td class="py-3.5 px-5 text-slate-600">Pembayaran termin / <em>lump-sum</em> dari <em>Owner</em> ke kontraktor.</td>
+                <td class="py-3.5 px-5 text-slate-600">Pembayaran termin / <em>lump-sum</em> dari <em>Owner</em> ke kontraktor.</td>
+                <td class="py-3.5 px-5 text-slate-600">Pendapatan komersial dari pengguna/pembeli selama masa konsesi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Tabs + Printable Full Cards for EPC, EPCI, BOT -->
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 no-print">
+          <h3 class="font-display text-lg sm:text-xl font-bold text-ipc-navy">Bedah Mendalam Tiap Skema Kontrak</h3>
+          <div class="inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-300/70" role="tablist" aria-label="Pilih skema kontrak">
+            <button type="button" onclick="switchSchemeTab('all')" id="tab-all" class="scheme-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-ipc-navy text-white shadow-sm transition-all cursor-pointer">
+              Semua Skema
+            </button>
+            <button type="button" onclick="switchSchemeTab('epc')" id="tab-epc" class="scheme-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-ipc-navy transition-all cursor-pointer">
+              1. EPC
+            </button>
+            <button type="button" onclick="switchSchemeTab('epci')" id="tab-epci" class="scheme-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-ipc-navy transition-all cursor-pointer">
+              2. EPCI
+            </button>
+            <button type="button" onclick="switchSchemeTab('bot')" id="tab-bot" class="scheme-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-ipc-navy transition-all cursor-pointer">
+              3. BOT
+            </button>
+          </div>
+        </div>
+
+        <div id="scheme-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Card 1: EPC -->
+          <article data-scheme="epc" class="scheme-card bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between overflow-hidden print-break-inside-avoid">
+            <div>
+              <div class="p-6 border-b border-slate-100 bg-sky-50/50">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-1 rounded-md bg-ipc-steel text-white text-xs font-extrabold tracking-wide">SKEMA EPC</span>
+                  <span class="text-xs font-semibold text-slate-500">Onshore / Darat</span>
+                </div>
+                <h4 class="font-display text-xl font-bold text-ipc-navy">Engineering, Procurement, and Construction</h4>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                  Pemilik proyek menunjuk satu kontraktor utama untuk merancang, membeli material, dan membangun fasilitas hingga siap dioperasikan (<em>turnkey</em>), lalu langsung menyerahkannya kepada pemilik proyek.
+                </p>
+              </div>
+              <div class="p-6 space-y-5 text-sm">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-ipc-steel block mb-1">Penerapan Umum</span>
+                  <p class="text-slate-600">Pembangkit listrik darat, pabrik manufaktur, kilang minyak darat, dan fasilitas industri berat.</p>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-1.5">Kelebihan</span>
+                  <ul class="space-y-2 text-slate-600 list-disc pl-4">
+                    <li><strong>Satu titik tanggung jawab:</strong> Pemilik proyek tidak perlu mengoordinasikan banyak vendor desain dan konstruksi secara terpisah.</li>
+                    <li><strong>Kepastian biaya dan jadwal:</strong> Umumnya berbasis kontrak <em>lump-sum fixed price</em> dengan tenggat waktu yang terukur.</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-rose-700 block mb-1.5">Kekurangan</span>
+                  <ul class="space-y-2 text-slate-600 list-disc pl-4">
+                    <li><strong>Biaya kontrak cenderung tinggi:</strong> Kontraktor memasukkan premi risiko besar ke dalam penawaran untuk mengantisipasi lonjakan harga material.</li>
+                    <li><strong>Kontrol desain terbatas bagi pemilik:</strong> Perubahan spesifikasi setelah kontrak berjalan akan memicu biaya tambahan (<em>variation order</em>) yang mahal.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: EPCI -->
+          <article data-scheme="epci" class="scheme-card bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between overflow-hidden print-break-inside-avoid">
+            <div>
+              <div class="p-6 border-b border-slate-100 bg-indigo-50/50">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-1 rounded-md bg-indigo-700 text-white text-xs font-extrabold tracking-wide">SKEMA EPCI</span>
+                  <span class="text-xs font-semibold text-slate-500">Offshore / Lepas Pantai</span>
+                </div>
+                <h4 class="font-display text-xl font-bold text-ipc-navy">Engineering, Procurement, Construction, and Installation</h4>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                  Perluasan skema EPC yang menambahkan tahap <strong>Installation</strong> di lokasi akhir berisiko teknis tinggi, paling umum diterapkan pada industri migas lepas pantai (<em>offshore</em>) dan kelautan.
+                </p>
+              </div>
+              <div class="p-6 space-y-5 text-sm">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 block mb-1">Penerapan Umum</span>
+                  <p class="text-slate-600">Pemasangan anjungan lepas pantai (<em>offshore platform</em>), jaringan pipa bawah laut (<em>subsea pipeline</em>), dan <em>offshore wind farm</em>.</p>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-1.5">Kelebihan</span>
+                  <ul class="space-y-2 text-slate-600 list-disc pl-4">
+                    <li><strong>Integrasi pabrikasi dan pemasangan laut:</strong> Struktur dibangun di galangan (<em>yard</em>) lalu diangkut dan dipasang memakai kapal khusus (<em>heavy lift vessel</em>) oleh satu entitas, menekan risiko ketidakcocokan teknis di laut.</li>
+                    <li><strong>Efisiensi mobilisasi armada:</strong> Kontraktor mengoptimalkan jadwal kapal instalasi yang biaya sewanya sangat tinggi.</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-rose-700 block mb-1.5">Kekurangan</span>
+                  <ul class="space-y-2 text-slate-600 list-disc pl-4">
+                    <li><strong>Sangat rentan faktor cuaca:</strong> Cuaca ekstrem di laut dapat menghentikan instalasi dan menimbulkan klaim biaya tunggu kapal (<em>standby rate</em>) yang besar.</li>
+                    <li><strong>Pilihan kontraktor terbatas:</strong> Hanya perusahaan dengan kapabilitas rekayasa kelautan dan armada kapal berat yang mampu melaksanakannya.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: BOT -->
+          <article data-scheme="bot" class="scheme-card bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between overflow-hidden print-break-inside-avoid">
+            <div>
+              <div class="p-6 border-b border-slate-100 bg-amber-50/60">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-1 rounded-md bg-ipc-amber text-white text-xs font-extrabold tracking-wide">SKEMA BOT</span>
+                  <span class="text-xs font-semibold text-slate-500">KPBU / Konsesi</span>
+                </div>
+                <h4 class="font-display text-xl font-bold text-ipc-navy">Build, Operate, and Transfer</h4>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                  Skema kemitraan pemerintah-swasta (KPBU) atau investasi di mana konsorsium swasta <strong>membiayai dan membangun</strong> infrastruktur, <strong>mengoperasikannya</strong> secara komersial selama masa konsesi, lalu <strong>menyerahkan aset</strong> kepada pemilik di akhir periode.
+                </p>
+              </div>
+              <div class="p-6 space-y-5 text-sm">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-1">Penerapan Umum</span>
+                  <p class="text-slate-600">Jalan tol, pelabuhan, bandara, sistem penyediaan air minum (SPAM), dan pembangkit listrik swasta (<em>Independent Power Producer</em> / IPP).</p>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-1.5">Kelebihan</span>
+                  <ul class="space-y-2 text-slate-600 list-disc pl-4">
+                    <li><strong>Mengurangi beban anggaran pemilik:</strong> Pemerintah atau pemilik lahan tidak perlu mengeluarkan modal belanja (<em>CAPEX</em>) di awal karena ditanggung investor.</li>
+                    <li><strong>Kualitas konstruksi terjaga:</strong> Investor terdorong membangun dengan standar kualitas awet karena harus mengoperasikan dan merawat aset selama puluhan tahun untuk balik modal.</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-rose-700 block mb-1.5">Kekurangan</span>
+                  <ul class="space-y-2 text-slate-600 list-disc pl-4">
+                    <li><strong>Proses persiapan panjang:</strong> Membutuhkan kajian kelayakan finansial, perizinan, dan perjanjian pembagian risiko yang kompleks.</li>
+                    <li><strong>Risiko jangka panjang tinggi:</strong> Investor menghadapi risiko perubahan regulasi, fluktuasi kurs mata uang, serta risiko permintaan pasar (misalnya volume lalu lintas di bawah proyeksi).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 3: JENIS PEMBAYARAN KONTRAK KONSTRUKSI
+    ====================================================================== -->
+    <section id="struktur-pembayaran" class="scroll-mt-24 space-y-10">
+      <div class="border-l-4 border-ipc-steel pl-4 sm:pl-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-ipc-steel">Bagian 03 &bull; Mekanisme Komersial &amp; Alokasi Risiko Biaya</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ipc-navy mt-1">
+          Jenis Pembayaran Kontrak Konstruksi
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+          Dalam proyek konstruksi dan EPC, metode pembayaran menentukan bagaimana <strong>risiko biaya</strong>, <strong>fleksibilitas perubahan lingkup kerja</strong>, dan <strong>beban administrasi audit</strong> dibagi antara pemilik proyek (<em>Owner</em>) dan kontraktor.
+        </p>
+      </div>
+
+      <!-- Tabel Perbandingan Pembayaran -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break-inside-avoid">
+        <div class="px-6 py-4 bg-ipc-navy text-white flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-base sm:text-lg">Perbandingan Struktur Pembayaran: LSTK vs Unit Price vs Cost-Plus</h3>
+          <span class="text-xs text-sky-300 font-medium">Referensi Komersial IPC</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm min-w-[780px]">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-ipc-navy">
+                <th class="py-3.5 px-5 font-bold w-1/5">Kriteria</th>
+                <th class="py-3.5 px-5 font-bold w-1/4 bg-sky-50/70 text-ipc-steelDark">Lump-Sum Turnkey (LSTK)</th>
+                <th class="py-3.5 px-5 font-bold w-1/4 bg-teal-50/70 text-teal-900">Unit Price (Harga Satuan)</th>
+                <th class="py-3.5 px-5 font-bold w-1/4 bg-amber-50/70 text-amber-900">Cost-Plus (Biaya Plus Jasa)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Dasar Pembayaran</td>
+                <td class="py-3.5 px-5 text-slate-600">Satu harga total tetap untuk seluruh lingkup proyek.</td>
+                <td class="py-3.5 px-5 text-slate-600">Volume pekerjaan aktual &times; harga satuan yang disepakati.</td>
+                <td class="py-3.5 px-5 text-slate-600">Biaya aktual yang dikeluarkan + imbalan (<em>fee</em>) kontraktor.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Risiko Pembengkakan Biaya</td>
+                <td class="py-3.5 px-5 text-slate-700 font-medium">Ditanggung sepenuhnya oleh <span class="text-ipc-steelDark font-bold">Kontraktor</span>.</td>
+                <td class="py-3.5 px-5 text-slate-700 font-medium"><span class="text-teal-800 font-bold">Dibagi:</span> Kontraktor menanggung harga satuan; <em>Owner</em> menanggung volume aktual.</td>
+                <td class="py-3.5 px-5 text-slate-700 font-medium">Ditanggung sepenuhnya oleh <span class="text-amber-800 font-bold">Owner</span> (kecuali ada batas maksimal / GMP).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Kesiapan Desain Awal</td>
+                <td class="py-3.5 px-5 text-slate-600">Harus sudah sangat matang dan detail sebelum tender.</td>
+                <td class="py-3.5 px-5 text-slate-600">Desain dasar sudah ada, namun volume pasti masih bisa berubah.</td>
+                <td class="py-3.5 px-5 text-slate-600">Desain masih konseptual atau proyek bersifat darurat.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Fleksibilitas Perubahan</td>
+                <td class="py-3.5 px-5 text-slate-600">Rendah; setiap perubahan memicu <em>Variation Order</em> (VO) yang mahal.</td>
+                <td class="py-3.5 px-5 text-slate-600">Sedang; perubahan volume mudah dihitung selama item pekerjaan sama.</td>
+                <td class="py-3.5 px-5 text-slate-600">Tinggi; desain dan metode kerja bisa disesuaikan sambil berjalan.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-5 font-semibold text-ipc-navy">Beban Audit &amp; Administrasi</td>
+                <td class="py-3.5 px-5 text-slate-600">Rendah bagi <em>Owner</em> (pembayaran berbasis progres <em>milestone</em>).</td>
+                <td class="py-3.5 px-5 text-slate-600">Sedang (perlu pengukuran bersama atas volume lapangan).</td>
+                <td class="py-3.5 px-5 text-slate-600">Tinggi (<em>open-book</em>; <em>Owner</em> harus memeriksa semua bukti pengeluaran).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detail Mendalam 3 Metode Pembayaran -->
+      <div class="space-y-6">
+        <!-- 1. Lump-Sum Turnkey -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm print-break-inside-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-ipc-steel">Metode Pembayaran 01</span>
+              <h3 class="font-display text-xl font-bold text-ipc-navy">Lump-Sum Turnkey (LSTK) / Fixed Price</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-ipc-steelDark text-xs font-bold">
+              Kepastian Anggaran Tertinggi
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+            Kontraktor sepakat menyelesaikan seluruh pekerjaan—mulai dari desain hingga fasilitas siap pakai (<em>turnkey</em>)—dengan <strong>satu harga borongan tetap</strong>. Pembayaran biasanya dilakukan bertahap berdasarkan pencapaian target (<em>milestone</em>).
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <h4 class="font-bold text-ipc-navy mb-2">Kapan Digunakan?</h4>
+              <p class="text-slate-600 leading-relaxed">
+                Lingkup pekerjaan (<em>scope of work</em>) dan spesifikasi teknis sudah sangat jelas, pasti, dan minim kemungkinan berubah. Sangat umum pada kontrak EPC standar.
+              </p>
+            </div>
+            <div class="bg-emerald-50/60 rounded-xl p-4 border border-emerald-200/80">
+              <h4 class="font-bold text-emerald-900 mb-2">Kelebihan</h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                <li><strong>Kepastian anggaran tertinggi:</strong> <em>Owner</em> mengetahui total biaya proyek sejak hari pertama penandatanganan kontrak.</li>
+                <li><strong>Minim pengawasan administratif biaya:</strong> <em>Owner</em> fokus pada hasil akhir, kualitas, dan jadwal, bukan rincian kuitansi kontraktor.</li>
+              </ul>
+            </div>
+            <div class="bg-rose-50/60 rounded-xl p-4 border border-rose-200/80">
+              <h4 class="font-bold text-rose-900 mb-2">Kekurangan</h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                <li><strong>Harga penawaran awal lebih mahal:</strong> Kontraktor menambahkan margin cadangan risiko (<em>contingency</em>) besar untuk mengantisipasi kenaikan harga material.</li>
+                <li><strong>Rentan sengketa saat perubahan:</strong> Jika <em>Owner</em> mengubah spesifikasi di tengah jalan, negosiasi <em>Variation Order</em> (VO) sering berjalan alot.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Unit Price -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm print-break-inside-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700">Metode Pembayaran 02</span>
+              <h3 class="font-display text-xl font-bold text-ipc-navy">Unit Price (Kontrak Harga Satuan)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold">
+              Berbasis BoQ &amp; Joint Measurement
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+            Pembayaran dihitung berdasarkan <strong>kuantitas/volume aktual yang terpasang di lapangan</strong> dikalikan dengan <strong>harga satuan tetap</strong> per unit pekerjaan (misalnya per m&sup3; beton, per meter panjang pipa, atau per titik tiang pancang) yang tercantum dalam <em>Bill of Quantities</em> (BoQ).
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <h4 class="font-bold text-ipc-navy mb-2">Kapan Digunakan?</h4>
+              <p class="text-slate-600 leading-relaxed">
+                Jenis pekerjaan sudah teridentifikasi dengan baik, tetapi volume pastinya belum dapat dipastikan sebelum pekerjaan tanah atau lapangan dimulai (contoh: jalan raya, bendungan, pengerukan, atau pipa bawah tanah).
+              </p>
+            </div>
+            <div class="bg-emerald-50/60 rounded-xl p-4 border border-emerald-200/80">
+              <h4 class="font-bold text-emerald-900 mb-2">Kelebihan</h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                <li><strong>Adil terhadap perubahan volume:</strong> Jika volume galian tanah lebih besar dari perkiraan awal, kontraktor dibayar sesuai aktual tanpa negosiasi ulang dari nol.</li>
+                <li><strong>Proses tender lebih cepat:</strong> Tender dapat dilakukan sebelum gambar kerja mencapai detail 100%, asalkan daftar item pekerjaan sudah lengkap.</li>
+              </ul>
+            </div>
+            <div class="bg-rose-50/60 rounded-xl p-4 border border-rose-200/80">
+              <h4 class="font-bold text-rose-900 mb-2">Kekurangan</h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                <li><strong>Total biaya akhir belum pasti:</strong> <em>Owner</em> menanggung risiko lonjakan anggaran jika estimasi volume awal meleset jauh.</li>
+                <li><strong>Memerlukan verifikasi lapangan ketat:</strong> Tim pengawas <em>Owner</em> dan kontraktor harus rutin melakukan pengukuran bersama (<em>joint measurement</em>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Cost-Plus -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm print-break-inside-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-ipc-amber">Metode Pembayaran 03</span>
+              <h3 class="font-display text-xl font-bold text-ipc-navy">Cost-Plus (Kontrak Biaya Plus Imbalan Jasa)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+              Fleksibilitas Tinggi &amp; Open-Book
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+            <em>Owner</em> mengganti (<em>reimburse</em>) seluruh biaya langsung dan tidak langsung yang dikeluarkan kontraktor (material, tenaga kerja, sewa alat), ditambah pembayaran <strong>imbalan jasa (<em>fee</em>)</strong> sebagai keuntungan kontraktor.
+          </p>
+
+          <!-- 3 Variasi Cost-Plus -->
+          <div class="mb-6">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Tiga Variasi Utama Skema Cost-Plus:</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200/80">
+                <span class="font-display font-bold text-ipc-navy block mb-1">1. Cost-Plus Fixed Fee (CPFF)</span>
+                <p class="text-slate-600 text-xs sm:text-sm"><em>Fee</em> kontraktor berupa nominal tetap yang disepakati di awal (lebih aman dan terprediksi bagi <em>Owner</em>).</p>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200/80">
+                <span class="font-display font-bold text-ipc-navy block mb-1">2. Cost-Plus Percentage of Cost (CPPC)</span>
+                <p class="text-slate-600 text-xs sm:text-sm"><em>Fee</em> berupa persentase dari total biaya proyek (berisiko mengurangi insentif kontraktor untuk berhemat).</p>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200/80">
+                <span class="font-display font-bold text-ipc-navy block mb-1">3. Guaranteed Maximum Price (GMP)</span>
+                <p class="text-slate-600 text-xs sm:text-sm">Biaya diganti sesuai aktual, tetapi dibatasi hingga plafon maksimal; selisih di atas plafon ditanggung kontraktor.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <h4 class="font-bold text-ipc-navy mb-2">Kapan Digunakan?</h4>
+              <p class="text-slate-600 leading-relaxed">
+                Proyek darurat (pemulihan pascabencana), renovasi kompleks yang kondisinya baru terlihat setelah dibongkar, atau proyek berteknologi baru yang desainnya berjalan paralel dengan konstruksi (<em>fast-track</em>).
+              </p>
+            </div>
+            <div class="bg-emerald-50/60 rounded-xl p-4 border border-emerald-200/80">
+              <h4 class="font-bold text-emerald-900 mb-2">Kelebihan</h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                <li><strong>Proyek bisa langsung dimulai:</strong> Tidak perlu menunggu desain selesai 100%, mempercepat waktu penyelesaian keseluruhan.</li>
+                <li><strong>Transparansi penuh (<em>open-book</em>):</strong> <em>Owner</em> melihat langsung harga asli material dan subkontraktor tanpa <em>markup</em> tersembunyi.</li>
+              </ul>
+            </div>
+            <div class="bg-rose-50/60 rounded-xl p-4 border border-rose-200/80">
+              <h4 class="font-bold text-rose-900 mb-2">Kekurangan</h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                <li><strong>Risiko pembengkakan biaya tinggi:</strong> Tanpa batasan GMP, kontraktor memiliki sedikit insentif untuk menekan biaya pengadaan.</li>
+                <li><strong>Beban audit tinggi:</strong> Membutuhkan tim pengendali biaya (<em>cost controller</em>) yang kuat di pihak <em>Owner</em> untuk memverifikasi setiap faktur.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 4: ALAT BANTU PEMILIHAN SKEMA & PEMBAYARAN (INTERACTIVE SELECTOR)
+    ====================================================================== -->
+    <section id="simulasi-pemilihan" class="scroll-mt-24 space-y-8 print-break-inside-avoid">
+      <div class="border-l-4 border-ipc-amber pl-4 sm:pl-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-ipc-amber">Bagian 04 &bull; Decision Support Tool</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ipc-navy mt-1">
+          Alat Bantu Pemilihan Skema &amp; Pembayaran Kontrak
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
+          Simulasikan profil proyek Anda di bawah ini untuk memperoleh rekomendasi model kontrak (EPC, EPCI, atau BOT) serta struktur pembayaran (LSTK, Unit Price, atau Cost-Plus) berdasarkan kerangka evaluasi <strong>IPC - Indonesia Project Consortium</strong>.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Form Parameter Proyek -->
+          <div class="lg:col-span-6 p-6 sm:p-8 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-6">
+            <h3 class="font-display text-lg font-bold text-ipc-navy flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-ipc-navy text-white text-xs font-bold flex items-center justify-center">1</span>
+              Parameter &amp; Karakteristik Proyek
+            </h3>
+
+            <!-- Parameter 1: Sumber Pendanaan & Operasi -->
+            <div>
+              <label for="param-funding" class="block text-sm font-bold text-slate-800 mb-2">
+                1. Sumber Pendanaan &amp; Pengoperasian Pasca-Konstruksi
+              </label>
+              <select id="param-funding" onchange="updateContractRecommendation()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-sm focus:border-ipc-steel focus:outline-none focus:ring-2 focus:ring-ipc-steel/20">
+                <option value="owner">Didanai Owner (CAPEX dari Pemilik) &amp; Dioperasikan Langsung oleh Owner</option>
+                <option value="investor">Didanai Investor/Konsorsium Swasta &amp; Dioperasikan Komersial (Konsesi)</option>
+              </select>
+            </div>
+
+            <!-- Parameter 2: Lokasi & Kompleksitas Instalasi -->
+            <div>
+              <label for="param-location" class="block text-sm font-bold text-slate-800 mb-2">
+                2. Lokasi Proyek &amp; Kebutuhan Instalasi Khusus
+              </label>
+              <select id="param-location" onchange="updateContractRecommendation()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-sm focus:border-ipc-steel focus:outline-none focus:ring-2 focus:ring-ipc-steel/20">
+                <option value="onshore">Darat (Onshore) — Pabrik, Pembangkit Listrik, Kilang Darat</option>
+                <option value="offshore">Lepas Pantai / Bawah Laut (Offshore / Subsea) — Memerlukan Kapal Berat</option>
+              </select>
+            </div>
+
+            <!-- Parameter 3: Tingkat Kesiapan Desain Awal -->
+            <div>
+              <label for="param-design" class="block text-sm font-bold text-slate-800 mb-2">
+                3. Tingkat Kesiapan Desain &amp; Kepastian Volume Saat Tender
+              </label>
+              <select id="param-design" onchange="updateContractRecommendation()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-sm focus:border-ipc-steel focus:outline-none focus:ring-2 focus:ring-ipc-steel/20">
+                <option value="mature">Desain Matang &amp; Detail (Lingkup Kerja Sudah Pasti 100%)</option>
+                <option value="partial">Desain Dasar Ada, Namun Volume Lapangan Masih Dinamis (Misal Pekerjaan Tanah/Pipa)</option>
+                <option value="conceptual">Desain Masih Konseptual / Proyek Darurat / Fast-Track</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Panel Hasil Rekomendasi IPC -->
+          <div class="lg:col-span-6 p-6 sm:p-8 bg-gradient-to-br from-ipc-navy via-ipc-slate to-slate-900 text-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  Rekomendasi Strategis IPC
+                </span>
+                <span class="text-xs text-slate-400">Otomatis Terkalibrasi</span>
+              </div>
+
+              <!-- Hasil Kartu Rekomendasi -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="rounded-xl bg-white/10 border border-white/15 p-4 backdrop-blur-sm">
+                  <span class="text-xs font-semibold text-sky-300 uppercase tracking-wider block mb-1">Skema Kontrak Utama</span>
+                  <div id="rec-scheme-badge" class="font-display text-2xl font-extrabold text-white">EPC</div>
+                  <div id="rec-scheme-full" class="text-xs text-slate-300 mt-1">Engineering, Procurement, and Construction</div>
+                </div>
+
+                <div class="rounded-xl bg-white/10 border border-white/15 p-4 backdrop-blur-sm">
+                  <span class="text-xs font-semibold text-amber-300 uppercase tracking-wider block mb-1">Struktur Pembayaran</span>
+                  <div id="rec-payment-badge" class="font-display text-2xl font-extrabold text-amber-400">LSTK</div>
+                  <div id="rec-payment-full" class="text-xs text-slate-300 mt-1">Lump-Sum Turnkey (Fixed Price)</div>
+                </div>
+              </div>
+
+              <!-- Rasional Teknis & Komersial -->
+              <div class="space-y-4 text-sm">
+                <div class="rounded-xl bg-slate-950/60 border border-slate-700/80 p-4">
+                  <h4 class="font-bold text-sky-300 text-xs uppercase tracking-wider mb-1.5">Rasional Pemilihan Skema</h4>
+                  <p id="rec-scheme-reason" class="text-slate-200 leading-relaxed">
+                    Karena proyek didanai langsung oleh Owner di lokasi darat dan akan langsung dioperasikan setelah serah terima, skema EPC memberikan satu titik tanggung jawab penuh dari desain hingga fasilitas siap pakai (turnkey).
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-700/80 p-4">
+                  <h4 class="font-bold text-amber-300 text-xs uppercase tracking-wider mb-1.5">Rasional Struktur Pembayaran &amp; Mitigasi Risiko</h4>
+                  <p id="rec-payment-reason" class="text-slate-200 leading-relaxed">
+                    Dengan desain awal yang sudah matang dan pasti, metode Lump-Sum Turnkey (LSTK) memberikan kepastian anggaran tertinggi bagi Owner sekaligus meminimalkan beban audit biaya harian.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-700/80 flex items-center justify-between text-xs text-slate-400">
+              <span>Disusun oleh IPC - Indonesia Project Consortium</span>
+              <button type="button" onclick="resetSimulator()" class="text-sky-300 hover:text-white font-semibold underline cursor-pointer no-print">
+                Reset Parameter
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ipc-navy text-slate-300 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+        <!-- Brand Identity Column -->
+        <div class="md:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-ipc-steel to-ipc-navy border border-sky-400/30 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" stroke="#38BDF8" stroke-width="2.2" fill="#0F172A"/>
+                <path d="M20 3V20M35 11.5L20 20M5 11.5L20 20" stroke="#0284C7" stroke-width="1.8"/>
+                <polygon points="20,11 28,15.5 28,24.5 20,29 12,24.5 12,15.5" fill="#D97706" fill-opacity="0.9"/>
+                <circle cx="20" cy="20" r="3" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block font-display font-extrabold text-lg text-white tracking-wide">IPC - Indonesia Project Consortium</span>
+              <span class="block text-xs text-sky-400 font-medium">Engineering, Infrastructure &amp; Project Advisory</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            Konsorsium rekayasa, pengadaan, dan manajemen proyek infrastruktur strategis. Menyediakan standar tata kelola kontrak dan rekayasa nilai untuk proyek energi, migas, dan industri berat di Indonesia.
+          </p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white">Navigasi Panduan</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#pengantar-epc" class="hover:text-sky-300 transition-colors">1. Pengantar EPC &amp; 3 Pilar</a></li>
+            <li><a href="#perbandingan-skema" class="hover:text-sky-300 transition-colors">2. EPC vs EPCI vs BOT</a></li>
+            <li><a href="#struktur-pembayaran" class="hover:text-sky-300 transition-colors">3. Jenis Pembayaran Kontrak</a></li>
+            <li><a href="#simulasi-pemilihan" class="hover:text-amber-300 transition-colors">4. Simulasi Pemilihan Kontrak</a></li>
+          </ul>
+        </div>
+
+        <!-- Document Reference Info -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white">Referensi Dokumen</h4>
+          <ul class="space-y-2 text-xs text-slate-400 leading-relaxed">
+            <li><strong class="text-slate-200">Seri:</strong> Knowledge Series &mdash; Manajemen Kontrak &amp; Proyek</li>
+            <li><strong class="text-slate-200">Cakupan:</strong> EPC, EPCI, BOT, LSTK, Unit Price, &amp; Cost-Plus</li>
+            <li><strong class="text-slate-200">Penerbit:</strong> IPC - Indonesia Project Consortium</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; 2026 <strong class="text-slate-200">IPC - Indonesia Project Consortium</strong>. Seluruh hak cipta dilindungi undang-undang.</p>
+        <p class="text-slate-500">Dokumen Referensi Manajemen Proyek &amp; Infrastruktur Strategis</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Toggle Mobile Navigation Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close mobile menu when clicking a link
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Filter / Tab Switcher for EPC, EPCI, BOT Cards
+    function switchSchemeTab(selected) {
+      const tabs = document.querySelectorAll('.scheme-tab');
+      const cards = document.querySelectorAll('.scheme-card');
+      const grid = document.getElementById('scheme-cards-grid');
+
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-ipc-navy', 'text-white', 'font-bold', 'shadow-sm');
+        tab.classList.add('text-slate-700', 'font-semibold');
+      });
+
+      const activeTab = document.getElementById(`tab-${selected}`);
+      if (activeTab) {
+        activeTab.classList.remove('text-slate-700', 'font-semibold');
+        activeTab.classList.add('bg-ipc-navy', 'text-white', 'font-bold', 'shadow-sm');
+      }
+
+      if (selected === 'all') {
+        grid.classList.remove('lg:grid-cols-1', 'max-w-3xl');
+        grid.classList.add('lg:grid-cols-3');
+        cards.forEach(card => card.classList.remove('hidden'));
+      } else {
+        grid.classList.remove('lg:grid-cols-3');
+        grid.classList.add('lg:grid-cols-1', 'max-w-3xl');
+        cards.forEach(card => {
+          if (card.getAttribute('data-scheme') === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
+    }
+
+    // Interactive Contract & Payment Selector Logic
+    function updateContractRecommendation() {
+      const funding = document.getElementById('param-funding').value;
+      const location = document.getElementById('param-location').value;
+      const design = document.getElementById('param-design').value;
+
+      const schemeBadge = document.getElementById('rec-scheme-badge');
+      const schemeFull = document.getElementById('rec-scheme-full');
+      const schemeReason = document.getElementById('rec-scheme-reason');
+
+      const paymentBadge = document.getElementById('rec-payment-badge');
+      const paymentFull = document.getElementById('rec-payment-full');
+      const paymentReason = document.getElementById('rec-payment-reason');
+
+      // 1. Determine Primary Contract Scheme (EPC vs EPCI vs BOT)
+      if (funding === 'investor') {
+        schemeBadge.textContent = 'BOT';
+        schemeFull.textContent = 'Build, Operate, and Transfer (Konsesi / KPBU)';
+        schemeReason.textContent =
+          'Karena proyek didanai oleh investor/konsorsium swasta dan mengandalkan pendapatan komersial selama masa konsesi sebelum aset diserahkan, skema BOT adalah struktur yang paling tepat untuk meminimalkan beban CAPEX awal pemilik lahan/pemerintah sekaligus menjaga kualitas jangka panjang.';
+      } else if (location === 'offshore') {
+        schemeBadge.textContent = 'EPCI';
+        schemeFull.textContent = 'Engineering, Procurement, Construction, and Installation';
+        schemeReason.textContent =
+          'Proyek berada di lingkungan lepas pantai (offshore/subsea) yang membutuhkan integrasi antara pabrikasi di galangan dan instalasi laut menggunakan armada kapal berat (heavy lift vessel). Skema EPCI menyatukan seluruh siklus tersebut dalam satu entitas untuk menekan risiko ketidakcocokan teknis di laut.';
+      } else {
+        schemeBadge.textContent = 'EPC';
+        schemeFull.textContent = 'Engineering, Procurement, and Construction';
+        schemeReason.textContent =
+          'Karena proyek didanai langsung oleh Owner di lokasi darat (onshore) dan akan langsung dioperasikan setelah serah terima, skema EPC memberikan satu titik tanggung jawab penuh dari desain hingga fasilitas siap operasi (turnkey).';
+      }
+
+      // 2. Determine Payment Structure (LSTK vs Unit Price vs Cost-Plus)
+      if (funding === 'investor') {
+        paymentBadge.textContent = 'LSTK (Internal SPV)';
+        paymentFull.textContent = 'Konsesi Komersial + Kontrak Konstruksi LSTK';
+        paymentReason.textContent =
+          'Pada level konsesi BOT, pengembalian investasi berasal dari tarif/pendapatan operasional. Namun, untuk mengendalikan risiko CAPEX konstruksi, badan usaha (SPV) disarankan menunjuk kontraktor pelaksana dengan kontrak Lump-Sum Turnkey (LSTK) jika desain sudah matang.';
+      } else if (design === 'mature') {
+        paymentBadge.textContent = 'LSTK';
+        paymentFull.textContent = 'Lump-Sum Turnkey (Fixed Price)';
+        paymentReason.textContent =
+          'Dengan tingkat kesiapan desain dan lingkup kerja yang sudah matang serta pasti, metode Lump-Sum Turnkey (LSTK) mengalihkan risiko pembengkakan biaya ke kontraktor dan memberikan kepastian anggaran tertinggi bagi Owner.';
+      } else if (design === 'partial') {
+        paymentBadge.textContent = 'Unit Price';
+        paymentFull.textContent = 'Kontrak Harga Satuan (Berbasis BoQ)';
+        paymentReason.textContent =
+          'Karena jenis item pekerjaan sudah terdefinisi namun volume pasti di lapangan masih dinamis (seperti pekerjaan tanah atau jalur pipa), kontrak Unit Price memberikan keadilan melalui pembayaran berbasis volume terpasang aktual (joint measurement).';
+      } else {
+        paymentBadge.textContent = 'Cost-Plus (GMP)';
+        paymentFull.textContent = 'Cost-Plus with Guaranteed Maximum Price';
+        paymentReason.textContent =
+          'Untuk proyek darurat atau fast-track dengan desain konseptual, pekerjaan dapat langsung berjalan tanpa menunggu desain 100%. Disarankan menggunakan variasi Guaranteed Maximum Price (GMP) atau Fixed Fee (CPFF) untuk membatasi risiko pembengkakan anggaran Owner.';
+      }
+    }
+
+    function resetSimulator() {
+      document.getElementById('param-funding').value = 'owner';
+      document.getElementById('param-location').value = 'onshore';
+      document.getElementById('param-design').value = 'mature';
+      updateContractRecommendation();
+    }
+
+    // Initialize default recommendation on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateContractRecommendation();
+    });
+  </script>
+</body>
+</html>
